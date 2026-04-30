@@ -1,0 +1,121 @@
+/* General Reset */
+body, h1, p {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    background-image: url('../static/bg.webp'); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Container */
+.container {
+    text-align: center;
+    background-color: #ffffff;
+    padding: 3rem;
+    border-radius: 15px;
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+    max-width: 500px; /* Default card size */
+    width: 90%;
+    margin: 1rem;
+    opacity: 0.95; /* Slight transparency to blend with the background */
+}
+
+/* Heading and Description */
+h1 {
+    color: #333;
+    font-size: 2.5rem; /* Larger font size for heading */
+    margin-bottom: 1.5rem;
+}
+
+.description {
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Options Styling */
+.options {
+    display: flex;
+    gap: 1.5rem; /* Increased spacing between buttons */
+    justify-content: center;
+}
+
+.options a {
+    display: inline-block;
+    padding: 1rem 2rem; /* Larger buttons */
+    text-decoration: none;
+    color: #fff;
+    background-color: #007BFF;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.options a:hover {
+    background-color: #0056b3;
+    transform: scale(1.1);
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 768px) {
+    .container {
+        padding: 2rem;
+        max-width: 90%; /* Shrink the card size slightly */
+        margin: 1.5rem; /* Ensure some margin around the card */
+    }
+
+    h1 {
+        font-size: 2rem; /* Reduce heading size for mobile */
+        margin-bottom: 1rem;
+    }
+
+    .description {
+        font-size: 1rem; /* Smaller text for mobile */
+        margin-bottom: 2rem;
+    }
+
+    .options {
+        flex-direction: column; /* Stack buttons vertically */
+        gap: 1rem; /* Smaller gap between buttons */
+    }
+
+    .button {
+        padding: 0.8rem 1.5rem; /* Reduce button size for smaller screens */
+        font-size: 1rem; /* Adjust font size */
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem;
+        max-width: 85%; /* Further shrink the card for smaller devices */
+        margin: 1rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .description {
+        font-size: 0.9rem;
+    }
+
+    .button {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}

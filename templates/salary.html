@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script>
+    let salary = 0;
+    let totalExpenses = 0;
+
+    // Function to initialize salary from localStorage
+    function initializeSalary() {
+        const storedSalary = localStorage.getItem('salary');
+        if (storedSalary) {
+            salary = parseFloat(storedSalary);
+            document.getElementById('remainingSalary').innerText = `Remaining Salary: ₹${(salary - totalExpenses).toFixed(2)}`;
+        } else {
+            document.getElementById('remainingSalary').innerText = `Remaining Salary: ₹0.00`;
+        }
+    }
+
+    // Function to set the salary
+    function setSalary() {
+        const salaryInput = document.getElementById('salary').value;
+        if (salaryInput > 0) {
+            salary = parseFloat(salaryInput);
+            localStorage.setItem('salary', salary); // Save salary to localStorage
+            document.getElementById('remainingSalary').innerText = `Remaining Salary: ₹${(salary - totalExpenses).toFixed(2)}`;
+            alert('Salary updated successfully!');
+        } else {
+            alert('Please enter a valid salary.');
+        }
+    }
+
+    // Function to fetch all expenses
+    async function fetchExpenses() {
+        try {
+            const response = await fetch('/api/salary/expenses');
+            if (!response.ok) throw new Error('Failed to fetch expenses');
+
+            const data = await response.json();
+            const expenses = Array.isArray(data.expenses) ? data.expenses : [];
+            totalExpenses = 0;
+
+            // Update desktop table
+            const table = document.getElementById('expensesTable');
+            table.innerHTML = `
+                <tr>
+                    <th>Amount (₹)</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            `;
+
+            // Update mobile list
+            const mobileList = document.getElementById('mobileExpenses');
+            mobileList.innerHTML = '';
+
+            expenses.forEach(expense => {
+                totalExpenses += parseFloat(expense.amount);
+                const formattedDate = new Date(expense.date).toLocaleDateString('en-GB');
+
+                // Add to table
+                const row = table.insertRow();
+                row.innerHTML = `
+                    <td>₹${expense.amount}</td>
+                    <td>${expense.category}</td>
+                    <td>${formattedDate}</td>
+                    <td>${expense.description || 'N/A'}</td>
+                    <td><button onclick="deleteExpense(${expense.id})">Delete</button></td>
+                `;
+
+                // Add to mobile list
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <div class="list-item"><span>Amount:</span> ₹${expense.amount}</div>
+                    <div class="list-item"><span>Category:</span> ${expense.category}</div>
+                    <div class="list-item"><span>Date:</span> ${formattedDate}</div>
+                    <div class="list-item"><span>Description:</span> ${expense.description || 'N/A'}</div>
+                    <button class="delete-button" onclick="deleteExpense(${expense.id})">Delete</button>
+                `;
+                mobileList.appendChild(listItem);
+            });
+
+            // Update remaining salary
+            document.getElementById('remainingSalary').innerText = `Remaining Salary: ₹${(salary - totalExpenses).toFixed(2)}`;
+        } catch (error) {
+            alert(`Error: ${error.message}`);
+        }
+    }
+
+    // Function to add a new expense
+    async function addExpense() {
+        const amount = parseFloat(document.getElementById('amount').value);
+        const category = document.getElementById('category').value.trim();
+        const description = document.getElementById('description').value.trim();
+
+        if (!amount || !category) {
+            alert('Amount and category are required.');
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/salary/expenses', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    amount,
+                    category,
+                    description,
+                    date: new Date().toISOString()
+                })
+            });
+
+            if (!response.ok) throw new Error('Failed to add expense');
+
+            alert('Expense added successfully!');
+            fetchExpenses();
+        } catch (error) {
+            alert(`Error: ${error.message}`);
+        }
+    }
+
+    // Function to delete an expense
+    async function deleteExpense(id) {
+        try {
+            const response = await fetch(`/api/salary/expenses?id=${id}`, { method: 'DELETE' });
+            if (!response.ok) throw new Error('Failed to delete expense');
+
+            alert('Expense deleted successfully!');
+            fetchExpenses();
+        } catch (error) {
+            alert(`Error: ${error.message}`);
+        }
+    }
+
+    // Initialize by fetching all expenses and setting salary
+    window.onload = () => {
+        initializeSalary();
+        fetchExpenses();
+    };
+</script>
+
+</head>
+<body>
+    <div class="container">
+        <h1>Expense Tracker</h1>
+        <div class="card">
+            <h2>Set Salary</h2>
+            <label for="salary">Salary (₹):</label>
+            <input type="number" id="salary" placeholder="Enter your salary">
+            <button onclick="setSalary()">Set Salary</button>
+        </div>
+        <div class="card">
+            <h2>Add Expense</h2>
+            <label for="amount">Amount (₹):</label>
+            <input type="number" id="amount" placeholder="Amount">
+            <label for="category">Category:</label>
+            <input type="text" id="category" placeholder="Category">
+            <label for="description">Description:</label>
+            <input type="text" id="description" placeholder="Description (optional)">
+            <button onclick="addExpense()">Add Expense</button>
+        </div>
+        <div class="card">
+            <h2>Expenses</h2>
+            <p id="remainingSalary" style="font-weight: bold;">Remaining Salary: ₹0.00</p>
+            <table id="expensesTable" border="1"></table>
+            <ul class="mobile-list" id="mobileExpenses"></ul>
+        </div>
+    </div>
+</body>
+</html>

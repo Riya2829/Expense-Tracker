@@ -1,0 +1,217 @@
+/* General Body Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: url('background.webp') no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+}
+
+/* Centered Container */
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Header Styling */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #4CAF50;
+    margin: 0;
+}
+
+header p {
+    font-size: 1rem;
+    color: #666;
+    margin: 5px 0;
+}
+
+/* Titles Styling */
+h2 {
+    font-size: 1.8rem;
+    color: #4CAF50;
+    margin-bottom: 15px;
+    text-align: left;
+    text-transform: capitalize;
+    font-weight: bold; /* Ensure the titles are bold */
+}
+
+/* Add Expense Card */
+#addExpenseCard {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+/* Form Styling Inside Add Expense Card */
+.form-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 10px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Expenses Card */
+#expensesCard {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #4CAF50;
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+td {
+    background-color: #f9f9f9;
+}
+
+td button {
+    padding: 5px 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+td button:hover {
+    background-color: #45a049;
+}
+
+/* Total Amount Styling */
+#totalAmount {
+    font-size: 1.5rem;
+    color: #4CAF50;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Responsive Design Adjustments */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px; /* Equal margin for visibility of the background */
+    }
+
+    .form-container {
+        flex-direction: column; /* Stack inputs and button */
+        gap: 15px;
+    }
+
+    input, button {
+        width: 100%; /* Full-width inputs and buttons for small screens */
+    }
+
+    /* Switch table to list view */
+    table {
+        display: none; /* Hide table on mobile */
+    }
+
+    /* List Styling */
+    #expensesCard ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    #expensesCard ul li {
+        background-color: #ffffff;
+        border: 1px solid #e9dddd;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        padding: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    #expensesCard ul li div {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+    }
+
+    #expensesCard ul li span {
+        font-weight: bold;
+        color: #353535;
+    }
+
+    #expensesCard ul li strong {
+        color: #0f0f0f;
+        font-weight: bold;
+    }
+
+    #expensesCard ul li button {
+        margin-top: 10px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    #expensesCard ul li button:hover {
+        background-color: #45a049;
+    }
+}
+
+/* Desktop-specific adjustments */
+@media (min-width: 601px) {
+    #expensesCard ul {
+        display: none; /* Hide list view on desktop */
+    }
+}

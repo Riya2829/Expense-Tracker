@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Non-Salaried Expenses</title>
+    <script>
+        async function fetchExpenses() {
+            try {
+                const response = await fetch('/api/non_salary/expenses');
+                if (!response.ok) throw new Error('Failed to fetch expenses');
+
+                const { expenses } = await response.json();
+
+                const table = document.getElementById('expensesTable');
+                const listView = document.getElementById('expensesList');
+                table.innerHTML = `
+                    <tr>
+                        <th>Amount (₹)</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                `;
+                listView.innerHTML = ''; // Clear the list view
+
+                expenses.forEach(expense => {
+                    const formattedDate = expense.date.split('-').reverse().join('-');
+
+                    // Add expense to table (desktop view)
+                    const row = table.insertRow();
+                    row.innerHTML = `
+                        <td>₹${expense.amount}</td>
+                        <td>${expense.category}</td>
+                        <td>${formattedDate}</td>
+                        <td>${expense.description || 'No description'}</td>
+                        <td><button onclick="deleteExpense(${expense.id})">Delete</button></td>
+                    `;
+
+                    // Add expense to list view (mobile view)
+                    const listItem = document.createElement('li');
+                    listItem.innerHTML = `
+                        <div><strong>Amount:</strong> ₹${expense.amount}</div>
+                        <div><strong>Category:</strong> ${expense.category}</div>
+                        <div><strong>Date:</strong> ${formattedDate}</div>
+                        <div><strong>Description:</strong> ${expense.description || 'No description'}</div>
+                        <button onclick="deleteExpense(${expense.id})">Delete</button>
+                    `;
+                    listView.appendChild(listItem);
+                });
+
+                fetchTotalAmount();
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+            }
+        }
+
+        async function addExpense() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const category = document.getElementById('category').value.trim();
+            const description = document.getElementById('description').value.trim();
+
+            if (!amount || !category) {
+                alert('Amount and Category are required.');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/non_salary/expenses', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount, category, description })
+                });
+
+                if (response.ok) {
+                    alert('Expense added successfully!');
+                    fetchExpenses();
+                } else {
+                    const errorData = await response.json();
+                    alert(`Failed to add expense: ${errorData.error}`);
+                }
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+            }
+        }
+
+        async function deleteExpense(id) {
+            try {
+                const response = await fetch(`/api/non_salary/expenses?id=${id}`, { method: 'DELETE' });
+                if (response.ok) {
+                    alert('Expense deleted successfully!');
+                    fetchExpenses();
+                } else {
+                    alert('Failed to delete expense.');
+                }
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+            }
+        }
+
+        async function fetchTotalAmount() {
+            try {
+                const response = await fetch('/api/non_salary/expenses/total');
+                if (response.ok) {
+                    const { total } = await response.json();
+                    document.getElementById('totalAmount').innerText = `Total: ₹${total}`;
+                } else {
+                    document.getElementById('totalAmount').innerText = 'Total: ₹0.00';
+                }
+            } catch (error) {
+                document.getElementById('totalAmount').innerText = 'Total: ₹0.00';
+            }
+        }
+
+        window.onload = fetchExpenses;
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Expense Tracker</h1>
+            <p>Track and manage your expenses efficiently</p>
+        </header>
+
+        <div id="addExpenseCard">
+            <h2>Add Expense</h2>
+            <div class="form-container">
+                <input type="number" id="amount" placeholder="Amount (₹)" required>
+                <input type="text" id="category" placeholder="Category" required>
+                <input type="text" id="description" placeholder="Description (optional)">
+                <button onclick="addExpense()">Add Expense</button>
+            </div>
+        </div>
+
+        <h2 id="totalAmount">Total: ₹0.00</h2>
+
+        <div id="expensesCard">
+            <h2>Expenses</h2>
+            <table id="expensesTable" border="1">
+                <tr>
+                    <th>Amount (₹)</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </table>
+            <ul id="expensesList"></ul>
+        </div>
+    </div>
+</body>
+</html>

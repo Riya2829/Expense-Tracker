@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/index.css">
+    <title>Expense Manager</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Expense Manager</h1>
+        <p class="description">Choose how you'd like to manage your expenses:</p>
+        <div class="options">
+            <a href="{{ url_for('salaried') }}">Salaried Mode</a>
+            <a href="{{ url_for('non_salaried') }}">Non-Salaried Mode</a>
+
+        </div>
+    </div>
+</body>
+</html>

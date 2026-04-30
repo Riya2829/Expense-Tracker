@@ -1,0 +1,135 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f3f4f6; /* Light background color */
+    display: flex;
+    flex-direction: column; /* Align items vertically */
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full screen height */
+}
+
+/* Title Styling */
+h2 {
+    font-size: 2rem;
+    color: #333;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* Card Structure */
+form {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 400px; /* Card width for larger screens */
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for the card */
+    text-align: center;
+}
+
+/* Labels and Input Fields */
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    color: #555;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    background-color: #f9f9f9;
+}
+
+input:focus {
+    border-color: #007BFF;
+    outline: none;
+    background-color: #fff;
+}
+
+/* Button Styling */
+button {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    background-color: #007BFF;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05); /* Slight zoom effect */
+}
+
+/* Register Link */
+p {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+p a {
+    color: #007BFF;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+p a:hover {
+    text-decoration: underline;
+}
+
+/* Error Message Styling */
+p[style="color: red;"] {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 480px) {
+    form {
+        padding: 1.5rem; /* Reduce padding on smaller screens */
+        max-width: 90%; /* Ensure the form fits perfectly in the viewport */
+    }
+
+    h2 {
+        font-size: 1.8rem; /* Slightly reduce the title font size */
+    }
+
+    label {
+        font-size: 0.9rem; /* Adjust label font size */
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        font-size: 0.9rem; /* Reduce input font size for smaller screens */
+        padding: 0.7rem; /* Slightly smaller padding for inputs */
+    }
+
+    button {
+        font-size: 0.9rem; /* Adjust button font size */
+        padding: 0.7rem; /* Slightly smaller button padding */
+    }
+
+    p {
+        font-size: 0.85rem; /* Adjust paragraph font size */
+    }
+}

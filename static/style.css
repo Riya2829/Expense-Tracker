@@ -1,0 +1,244 @@
+/* General Reset */
+body, h1, h2, p, label, input, button, table, ul, li {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 2rem;
+    background: url('background.webp') no-repeat center center fixed;
+    background-size: cover; /* Ensure the background covers the viewport */
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #4CAF50;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.9); /* Adjusted transparency for readability */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin: 1rem; /* Ensure equal margins on both sides */
+}
+
+/* Section Styling */
+.card {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.card h2 {
+    margin-bottom: 1rem;
+    color: #4CAF50;
+}
+
+/* Input Section Styling */
+.form-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    gap: 1rem; /* Add spacing between elements */
+}
+
+label {
+    font-size: 0.9rem;
+    margin-right: 0.5rem;
+    color: #555;
+    flex: 0 0 auto;
+    text-align: left;
+    margin-left:50px;
+    
+}
+
+input[type="number"], input[type="text"] {
+    flex: 0 0 auto;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    width: 200px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    background-color: #4CAF50;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    ma
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Remaining Salary Styling */
+#remainingSalary {
+    font-weight: bold;
+    color: #28a745;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+table th {
+    background-color: #4CAF50;
+    color: #ffffff;
+    padding: 0.75rem;
+    text-transform: uppercase; /* Improved readability for table headers */
+}
+
+table td {
+    border: 1px solid #ddd;
+    padding: 0.75rem;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+/* List Styling for Mobile */
+ul.mobile-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: none; /* Hidden by default */
+}
+
+ul.mobile-list li {
+    background: #ffffff;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+ul.mobile-list li span {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+ul.mobile-list li p {
+    margin: 0;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        margin: 1rem auto; /* Equal margins on both sides */
+        padding: 1.5rem;
+        max-width: 90%; /* Reduce container width */
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .card h2 {
+        font-size: 1.5rem;
+        /* margin:10px; */
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 1rem auto;
+        padding: 1rem;
+        max-width: 90%; /* Ensure the card leaves margins for background */
+    }
+
+    .form-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem; /* Adjust spacing */
+    }
+
+    label, input, button {
+        width: 100%; /* Full-width elements */
+    }
+
+    input {
+        width: calc(100% - 1rem);
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* Hide table and display list on mobile */
+    table {
+        display: none; /* Hide table */
+    }
+
+    ul.mobile-list {
+        display: block; /* Show list */
+    }
+}
+/* Responsive Design */
+@media (max-width: 600px) {
+    table { display: none; }
+    .mobile-list { display: grid; grid-template-columns: 1fr; gap: 15px; }
+}
+
+@media (min-width: 601px) {
+    table { display: table; }
+    .mobile-list { display: none; }
+}
+
+.mobile-list { list-style-type: none; padding: 0; }
+.mobile-list li {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.list-item { display: flex; justify-content: space-between; }
+.delete-button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.delete-button:hover { background-color: #45a049; }
+
